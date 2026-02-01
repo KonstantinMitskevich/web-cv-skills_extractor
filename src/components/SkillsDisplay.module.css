@@ -1,0 +1,40 @@
+/* SkillsDisplay.module.css
+   User-friendly and recruiter-friendly style for skills display */
+
+.skillsContainer {
+  background: #f9fafb;
+  border-radius: 10px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+  padding: 24px 20px;
+  max-width: 420px;
+  margin: 32px auto 0 auto;
+}
+
+.heading {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.skillsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skillItem {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  font-size: 1.08rem;
+  color: #2d3748;
+  transition: background 0.2s;
+}
+
+.skillItem:last-child {
+  margin-bottom: 0;
+}

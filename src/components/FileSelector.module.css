@@ -1,0 +1,33 @@
+/* FileSelector.module.css
+   User-friendly and recruiter-friendly style for file selection */
+
+.fileSelector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f9fafb;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  width: 100%;
+  max-width: 260px;
+  transition: border 0.2s;
+}
+
+.input:focus {
+  border: 1.5px solid #2563eb;
+  outline: none;
+}
+
+.selectedFile {
+  color: #2563eb;
+  font-size: 1rem;
+  margin-top: 4px;
+  word-break: break-all;
+}
