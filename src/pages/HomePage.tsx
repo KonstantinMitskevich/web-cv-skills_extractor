@@ -19,17 +19,19 @@ const HomePage: React.FC = () => {
     const formData = new FormData();
     formData.append("file", selectedFile);
 
-    const response = await fetch("http://localhost:5128/extract-skills", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("http://localhost:5128/extract-skills", {
+        method: "POST",
+        body: formData,
+      });
 
-    console.log("response:", response);
-    if (response.ok) {
-      const data = await response.json();
-      console.log("CV sent successfully:", data);
-      history.push("/results", { skills: data.skills });
-    } else {
+      if (response.ok) {
+        const data = await response.json();
+        history.push("/results", { skills: data.skills });
+      } else {
+        console.error("Failed to send CV");
+      }
+    } catch {
       console.error("Failed to send CV");
     }
   };
@@ -39,7 +41,7 @@ const HomePage: React.FC = () => {
       <div className={styles.container}>
         <h1 className={styles.h1}>Select Your CV</h1>
         <FileSelector onFileSelect={handleFileChange} />
-  <SendButton onSend={handleSendRequest} disabled={!selectedFile} />
+        <SendButton onSend={handleSendRequest} disabled={!selectedFile} />
       </div>
     </MainLayout>
   );
