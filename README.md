@@ -12,29 +12,45 @@ This is a React web application that allows users to upload a CV in PDF format, 
 
 ```
 cv-skills-app
+├── .github                              # GitHub-specific files
+│   ├── .copilot-instructions            # Path-specific Copilot instructions
+│   │   ├── src-components.md            # Guidelines for components directory
+│   │   ├── src-pages.md                 # Guidelines for pages directory
+│   │   └── src-types.md                 # Guidelines for types directory
+│   ├── prompts                          # Reusable prompt templates
+│   │   ├── add-feature.md               # Template for adding new features
+│   │   ├── create-component.md          # Template for creating components
+│   │   ├── create-tests.md              # Template for creating tests
+│   │   └── refactor-code.md             # Template for refactoring
+│   └── copilot-instructions.md          # Repository-wide Copilot custom instructions
 ├── public
-│   └── index.html          # Main HTML file for the application
+│   └── index.html                       # Main HTML file for the application
 ├── src
-│   ├── components          # Reusable components
-│   │   ├── FileSelector.tsx
-│   │   ├── SendButton.tsx
-│   │   ├── ShowResultsButton.tsx
-│   │   └── SkillsDisplay.tsx
-│   ├── layouts             # Layout components for different pages
-│   │   ├── MainLayout.tsx
-│   │   └── ResultsLayout.tsx
-│   ├── pages               # Page components
-│   │   ├── HomePage.tsx
-│   │   └── ResultsPage.tsx
-│   ├── routes              # Routing configuration
-│   │   └── AppRoutes.tsx
-│   ├── App.tsx             # Main App component
-│   ├── index.tsx           # Entry point of the React application
-│   └── types               # TypeScript types and interfaces
-│       └── index.ts
-├── package.json            # npm configuration file
-├── tsconfig.json           # TypeScript configuration file
-└── README.md               # Project documentation
+│   ├── components                       # Reusable components
+│   │   ├── FileSelector.tsx             # File selection component
+│   │   ├── FileSelector.module.css      # Styles for FileSelector
+│   │   ├── SendButton.tsx               # Submit button component
+│   │   ├── SendButton.module.css        # Styles for SendButton
+│   │   ├── SkillsDisplay.tsx            # Skills display component
+│   │   └── SkillsDisplay.module.css     # Styles for SkillsDisplay
+│   ├── layouts                          # Layout components for different pages
+│   │   ├── MainLayout.tsx               # Layout for main/home page
+│   │   └── ResultsLayout.tsx            # Layout for results page
+│   ├── pages                            # Page components
+│   │   ├── HomePage.tsx                 # Main page with file upload
+│   │   ├── HomePage.module.css          # Styles for HomePage
+│   │   └── ResultsPage.tsx              # Results display page
+│   ├── routes                           # Routing configuration
+│   │   └── AppRoutes.tsx                # App routing setup
+│   ├── types                            # TypeScript types and interfaces
+│   │   └── index.ts                     # Shared type definitions
+│   ├── App.tsx                          # Main App component
+│   ├── index.tsx                        # Entry point of the React application
+│   └── global.d.ts                      # Global type declarations for CSS modules
+├── .gitignore                           # Git ignore file
+├── package.json                         # npm configuration file
+├── tsconfig.json                        # TypeScript configuration file
+└── README.md                            # Project documentation
 ```
 
 ### Prompt History (Key Steps)
@@ -84,3 +100,65 @@ cv-skills-app
 
 - Asking for directory structure and component breakdown first provided a solid foundation and reduced refactoring.
 - Requesting code or features one file/component at a time led to more accurate and maintainable results.
+
+---
+
+## GitHub Copilot Custom Instructions
+
+This project includes comprehensive GitHub Copilot custom instructions to help you work more effectively:
+
+### 📋 [Repository-Wide Custom Instructions](.github/copilot-instructions.md)
+
+Complete coding standards, best practices, and project context including:
+
+- Tech stack (React 18, TypeScript, CSS Modules)
+- TypeScript and React patterns
+- Component structure and naming conventions
+- File organization guidelines
+- State management approach
+- Development best practices
+
+### 📁 Path-Specific Custom Instructions
+
+Targeted guidelines for different parts of the codebase:
+
+- **[Components](.github/.copilot-instructions/src-components.md)** - Creating and styling reusable UI components
+- **[Pages](.github/.copilot-instructions/src-pages.md)** - Building page-level components and routing
+- **[Types](.github/.copilot-instructions/src-types.md)** - Organizing TypeScript type definitions
+
+### 💡 Prompt Templates
+
+Reusable prompt templates for common development tasks:
+
+- **[Create Component](.github/prompts/create-component.md)** - Template for creating new components
+- **[Create Tests](.github/prompts/create-tests.md)** - Template for writing comprehensive tests
+- **[Add Feature](.github/prompts/add-feature.md)** - Template for adding new features
+- **[Refactor Code](.github/prompts/refactor-code.md)** - Template for refactoring existing code
+
+---
+
+## Getting Started
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view in browser.
+
+### Build
+
+```bash
+npm run build
+```
+
+### API Configuration
+
+Ensure your local API is running at `http://localhost:5128/extract-skills` and accepts POST requests with PDF files.
